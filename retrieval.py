@@ -9,10 +9,27 @@ NAMESPACES = {
     "atom": "http://www.w3.org/2005/Atom"
 }
 
+STOPWORDS = {"the", "a", "an", "is", "are", "does", "do", "how", "what",
+             "when", "why", "under", "which", "conditions", "compare",
+             "comparison", "versus", "vs", "with", "than", "for", "of",
+             "in", "on", "and", "or", "to", "be", "produce", "more",
+             "accurate", "reliable", "answers", "placing", "available",
+             "documents", "directly", "into", "language", "model",
+             "context", "window", "beat", "beats", "conditions",
+             "produce", "produce", "win", "wins", "better"}
+
+def _build_query(question: str) -> str:
+    terms = [
+        w.strip("?.,;:").lower()
+        for w in question.split()
+        if w.strip("?.,;:").lower() not in STOPWORDS and len(w) > 2
+    ]
+    # Keep the most technical terms; AND them for precision
+    return " AND ".join(f"all:{t}" for t in terms[:6])
 
 def search_arxiv(query, max_results=5):
     params = {
-        "search_query": query,
+        "search_query": _build_query(query),
         "start": 0,
         "max_results": max_results,
         "sortBy": "relevance",
