@@ -1,0 +1,117 @@
+(.venv) PS C:\dev\Skeleton_Code> git checkout -- agents.py
+>> git diff --stat
+>> # should show only retrieval.py
+>> git add retrieval.py
+>> git commit -m "Fix query construction: AND-joined key terms, expanded stopwords"
+>> git push
+ retrieval.py | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
+[main 77926ef] Fix query construction: AND-joined key terms, expanded stopwords
+ 1 file changed, 18 insertions(+), 1 deletion(-)
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 803 bytes | 803.00 KiB/s, done.
+Total 3 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+To https://github.com/mohdferozg/coforgelive.git
+   a1346d2..77926ef  main -> main
+(.venv) PS C:\dev\Skeleton_Code> py main.py
+Research question: Under what conditions does RAG beat long-context prompting?
+Trying model: gemini-3.5-flash-lite
+Successful model: gemini-3.5-flash-lite
+Trying model: gemini-3.5-flash-lite
+Successful model: gemini-3.5-flash-lite
+Trying model: gemini-3.5-flash-lite
+Successful model: gemini-3.5-flash-lite
+
+============================================================
+RESEARCH REPORT
+============================================================
+
+Research question
+-----------------
+  Under what conditions does RAG beat long-context prompting?
+
+Retrieved papers: 5
+-------------------
+  1. ChatQA 2: Bridging the Gap to Proprietary LLMs in Long Context and RAG Capabilities
+     http://arxiv.org/abs/2407.14482v3
+  2. Agri-Query: A Case Study on RAG vs. Long-Context LLMs for Cross-Lingual Technical Question Answering
+     http://arxiv.org/abs/2508.18093v2
+  3. The Token Tax of Epistemic Accuracy: Comparing RAG and Long-Context Architectures for Document-Grounded Generative AI Applications
+     http://arxiv.org/abs/2606.20898v1
+  4. Route Before Retrieve: Activating Latent Routing Abilities of LLMs for RAG vs. Long-Context Selection
+     http://arxiv.org/abs/2605.10235v2
+  5. Can Long-Context Language Models Subsume Retrieval, RAG, SQL, and More?
+     http://arxiv.org/abs/2406.13121v1
+
+Researcher hypotheses
+---------------------
+  H1: RAG beats long-context prompting when a large set of top-k chunks is retrieved, allowing strong long-context LLMs using RAG to consistently outperform direct long-context solutions on benchmarks like 32K and 128K.
+     Confidence: high
+     Evidence [http://arxiv.org/abs/2407.14482v3] The performance of strong long-context LLMs using RAG improves when retrieving a larger number of chunks, and with a large set of top-k chunks, RAG consistently outperforms direct long-context solutions using the same state-of-the-art long-context models on both 32K and 128K benchmarks.
+     Reasoning: Paper 1 explicitly investigates direct long-context versus RAG solutions and demonstrates that expanding the number of chunks retrieved enables RAG to surpass direct long-context approaches on 32K and 128K benchmarks.
+  H2: Hybrid RAG outperforms direct long-context prompting in specialized industrial and cross-lingual information retrieval scenarios, such as technical question answering on user manuals.
+     Confidence: high
+     Evidence [http://arxiv.org/abs/2508.18093v2] Findings for this specific manual show that Hybrid RAG consistently outperforms direct long-context prompting, with models achieving high accuracy (over 85%) across languages with RAG.
+     Reasoning: Paper 2 evaluates cross-lingual technical QA tasks and finds that Hybrid RAG successfully beats direct long-context prompting.
+  H3: RAG serves as a more cost-effective alternative (avoiding the 'token tax' of broader evidentiary access) in resource-constrained or efficiency-driven environments, whereas long-context prompting achieves higher raw correctness at a significantly higher per-query token cost.
+     Confidence: medium
+     Evidence [http://arxiv.org/abs/2606.20898v1] Long-context prompting achieved the highest correctness (73.1% vs. 65.4% for semantic RAG), but at 26 times the per-query token cost, which is interpreted as the token tax of broader evidentiary access.
+     Reasoning: Paper 3 frames RAG and long-context approaches along an accuracy-cost frontier, highlighting that while long context can achieve higher correctness, it incurs a massive token tax, making RAG superior when resource constraints or cost-effectiveness are factored in.
+
+Researcher evidence gaps
+------------------------
+  - Lack of consensus on whether semantic RAG alone beats long-context correctness without hybrid methods or large top-k chunks, as basic semantic RAG sometimes scores lower in raw correctness (Paper 3).
+  - Limited evidence addressing exact model scaling thresholds where native long-context models entirely subsume RAG capabilities for complex compositional tasks like SQL (Paper 5).
+
+Critic findings
+---------------
+  H1 (confidence: high)
+     Limitation: The finding relies on specific state-of-the-art models (e.g., Llama3-ChatQA-2-70B and Qwen2-72B-Instruct) and may not generalize universally across all architectures.
+  H2 (confidence: high)
+     Limitation: The evaluation is based on a specific case study of a user manual for an agricultural machine in a cross-lingual technical QA setting, which may not generalize to other domains.
+  H3 (confidence: high)
+     Limitation: The study's conclusions regarding cost-effectiveness versus raw correctness are drawn from a specific case study in manufacturing safety training using small language models and semantic RAG.
+
+Evidence sufficiency
+--------------------
+  partial
+
+Additional evidence needed
+--------------------------
+  - Comprehensive cross-domain benchmarks comparing semantic, keyword, and hybrid RAG against long-context prompting across diverse model scales and task types.
+  - Cost-benefit and accuracy evaluations across broader task complexities, including multi-step compositional reasoning and SQL-like tasks.
+
+Final recommendation
+--------------------
+  Based on the retrieved evidence, Retrieval-Augmented Generation (RAG) beats or provides a more cost-effective alternative to long-context prompting under specific conditions: when utilizing a large set of top-k chunks with strong long-context LLMs, when employing hybrid RAG strategies in cross-lingual industrial technical QA scenarios, and when operating in resource-constrained environments where avoiding the massive 'token tax' of long-context prompting is necessary. However, long-context prompting can achieve higher raw correctness on certain document-grounded tasks, and basic semantic RAG may underperform in raw correctness compared to full document loading. Overall, evidence sufficiency is partial, and confidence is medium.
+
+Direct evidence
+---------------
+  - [http://arxiv.org/abs/2407.14482v3] The performance of strong long-context LLMs using RAG improves when retrieving a larger number of chunks, and with a large set of top-k chunks, RAG consistently outperforms direct long-context solutions using the same state-of-the-art long-context models on both 32K and 128K benchmarks.
+  - [http://arxiv.org/abs/2508.18093v2] Findings for this specific manual show that Hybrid RAG consistently outperforms direct long-context prompting, with models achieving high accuracy (over 85%) across languages with RAG.
+  - [http://arxiv.org/abs/2606.20898v1] Long-context prompting achieved the highest correctness (73.1% vs. 65.4% for semantic RAG), but at 26 times the per-query token cost, which is interpreted as the token tax of broader evidentiary access.
+
+Inferences
+----------
+  - RAG serves as a more cost-effective alternative by avoiding the token tax of broader evidentiary access in resource-constrained environments, whereas long-context prompting yields higher raw correctness at a significantly higher per-query token cost.
+
+Contradictions
+--------------
+  No contradictions were listed.
+
+Uncertainties
+-------------
+  - The finding regarding large top-k chunks relies on specific state-of-the-art models (e.g., Llama3-ChatQA-2-70B and Qwen2-72B-Instruct) and may not generalize universally across all architectures (http://arxiv.org/abs/2407.14482v3).
+  - The hybrid RAG evaluation is based on a specific case study of a user manual for an agricultural machine in a cross-lingual technical QA setting, which may not generalize to other domains (http://arxiv.org/abs/2508.18093v2).
+  - The cost-effectiveness versus raw correctness conclusions are drawn from a specific case study in manufacturing safety training using small language models and semantic RAG (http://arxiv.org/abs/2606.20898v1).
+  - Lack of consensus on whether semantic RAG alone beats long-context correctness without hybrid methods or large top-k chunks, as basic semantic RAG sometimes scores lower in raw correctness (http://arxiv.org/abs/2606.20898v1).
+  - Limited evidence addressing exact model scaling thresholds where native long-context models entirely subsume RAG capabilities for complex compositional tasks like SQL (http://arxiv.org/abs/2406.13121v1).
+
+Overall confidence
+------------------
+  medium
+(.venv) PS C:\dev\Skeleton_Code> 

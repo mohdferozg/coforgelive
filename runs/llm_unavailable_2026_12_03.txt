@@ -1,0 +1,23 @@
+(.venv) PS C:\dev\Skeleton_Code> py test_agents.py                  
+>> py main.py                       
+Retrieved papers: 5                    
+Trying model: gemini-3.5-flash-lite
+Successful model: gemini-3.5-flash-lite
+
+RESEARCHER:
+{'hypotheses': [], 'evidence_gaps': ['None of the provided papers contain data, experiments, or comparative analyses contrasting Retrieval-Augmented Generation (RAG) with long-context prompting.']}
+
+CRITIC:
+{'hypothesis_reviews': [], 'overall_evidence_sufficiency': 'insufficient: the researcher produced no hypotheses, and the retrieved papers leave these evidence gaps: None of the provided papers contain data, experiments, or comparative analyses contrasting Retrieval-Augmented Generation (RAG) with long-context prompting.', 'additional_evidence_needed': ['None of the provided papers contain data, experiments, or comparative analyses contrasting Retrieval-Augmented Generation (RAG) with long-context prompting.']}
+
+SYNTHESIZER:
+{'recommendation': 'No reliable recommendation can be made because the researcher produced no hypotheses; None of the provided papers contain data, experiments, or comparative analyses contrasting Retrieval-Augmented Generation (RAG) with long-context prompting.; the critic assessed the evidence as insufficient: the researcher produced no hypotheses, and the retrieved papers leave these evidence gaps: None of the provided papers contain data, experiments, or comparative analyses contrasting Retrieval-Augmented Generation (RAG) with long-context prompting.', 'direct_evidence': [], 'inferences': [], 'contradictions': [], 'uncertainties': ['None of the provided papers contain data, experiments, or comparative analyses contrasting Retrieval-Augmented Generation (RAG) with long-context prompting.'], 'overall_confidence': 'low'}
+Research question: RAG long-context prompting comparison  
+Trying model: gemini-3.5-flash-lite
+gemini-3.5-flash-lite unavailable (HTTP 503). Trying fallback...
+Trying model: gemini-3.6-flash
+gemini-3.6-flash unavailable (HTTP 503). Trying fallback...
+Trying model: gemini-3.5-flash
+gemini-3.5-flash unavailable (HTTP 503). Trying fallback...
+Research workflow failed: researcher stage failed: Gemini request failed while running the researcher: All discovered free-tier models failed.
+(.venv) PS C:\dev\Skeleton_Code> 
