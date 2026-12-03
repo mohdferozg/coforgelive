@@ -37,6 +37,7 @@ demonstrated with real runs in `runs/`:
    and no fabricated output.
 
 ## Architecture
+```
 Research question
 │
 ▼
@@ -54,8 +55,7 @@ Synthesizer agent (Gemini) ──► recommendation, direct evidence,
 │ uncertainties, confidence
 ▼
 Research report (printed to terminal)
-
-text
+```
 
 Orchestration is sequential Python (`orchestrator.py`). Only the three agent
 roles are LLM-backed. State (question, retrieved papers, and the three agent
@@ -81,33 +81,42 @@ Prerequisites: Python 3.14+, a Gemini API key from Google AI Studio.
 
 ```powershell
 pip install -r requirements.txt
+```
+
 Create a .env file in the project root:
 
-text
+```text
 GEMINI_API_KEY=your-key-here
-.env is listed in .gitignore and must not be committed.
+```
+
+`.env` is listed in `.gitignore` and must not be committed.
 
 Run
-powershell
+```powershell
 py main.py
+```
+
 Enter a research question when prompted. Example:
 
-text
+```text
 Under what conditions does RAG beat long-context prompting?
+```
+
 The report prints the retrieved papers, Researcher hypotheses, Critic findings,
 evidence sufficiency, final recommendation, direct evidence, inferences,
 contradictions, uncertainties, and overall confidence.
 
 Individual agent tests are available:
 
-powershell
+```powershell
 py test_agents.py
 py test_researcher.py
 py test_critic.py
 py test_retrieval.py
 py test_gemini.py
-Project structure
-text
+```
+## Project structure
+```text
 Skeleton_Code/
 ├── .gitignore
 ├── agents.py              # Researcher, Critic, Synthesizer agent implementations
@@ -118,8 +127,10 @@ Skeleton_Code/
 ├── requirements.txt
 ├── runs/                  # successful_run, insufficient_evidence, llm_unavailable (2026-12-03)
 └── test_*.py              # Per-component and end-to-end tests
-Model selection and fallback
-gemini_client.py discovers available Gemini models at startup and tries them
+```
+
+## Model selection and fallback
+`gemini_client.py` discovers available Gemini models at startup and tries them
 in preference order. On HTTP 503 (high demand) it falls back to the next model
 in the chain. If all models are unavailable, the pipeline fails cleanly with a
 stage-specific error rather than producing fabricated output.
@@ -174,13 +185,3 @@ Structured logging of the full agent prompt/response chain for each run.
 
 Author
 Mohamed Feroz — Senior Forward Deployed Engineer candidate, Coforge, 2026.
-
-text
-
-## Two things to check before you commit
-
-**1. `requirements.txt` matches what's installed.**
-
-```powershell
-cat requirements.txt
-It should contain at least google-genai, requests, python-dotenv. If you installed anything else (e.g. pytest), add it.
